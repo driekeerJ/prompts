@@ -1,76 +1,75 @@
-# Uitbeelden: een onderwerp stap voor stap in beeld
+# Visual explainer: a topic in pictures, step by step
 
-Een skill voor Claude die een onderwerp uitlegt als een klikbare presentatie: één centraal beeld dat stap voor stap groeit, een eigen kleur per begrip en bij elke stap een korte uitleg. Je bouwt de presentatie samen met Claude op, tot je het onderwerp snapt.
+Two skills for Claude that work together. `/visual-explainer` explains a topic as a clickable presentation: one central image that grows step by step, one color per concept and a short explanation at every step. You build the presentation together with Claude until you understand the topic. `/make-an-infographic` supplies the drawings, and can also be used on its own for one finished infographic.
 
-## Wat je krijgt
+## What you get
 
-- **Eén HTML-pagina** die Claude als artifact publiceert en die zonder internet werkt.
-- **Een podium** met een tekening die per stap één ding toevoegt.
-- **Een uitlegbalk** met de naam van de stap, een korte uitleg en de knoppen Vorige, Volgende en Alles tonen.
-- **Een kleurcode:** elk begrip heeft overal dezelfde kleur. Wat geheim of onbekend is, krijgt een slotje.
-- **Een lijst met alle stappen**, om later iets terug te zoeken.
+- **One HTML page** that Claude publishes as an artifact and that works without an internet connection.
+- **A stage** with a drawing that adds one thing per step.
+- **An explanation bar** with the name of the step, a short explanation and the buttons Previous, Next and Show all.
+- **A color code:** every concept has the same color everywhere. Anything secret or unknown gets a lock.
+- **A list of all steps**, to look something up later.
 
-Het resultaat is bedoeld voor drie momenten: zelf begrijpen, later naslaan, en aan een collega laten zien. De maatstaf in de skill is dat een collega het snapt zonder toelichting.
+The result is meant for three moments: understanding it yourself, looking it up later, and showing it to a colleague. The bar in the skill is that a colleague understands it without any explanation.
 
-## Hoe het werkt
+## How it works
 
-1. Je typt `/uitbeelden` en noemt een onderwerp, bijvoorbeeld: `/uitbeelden hoe werkt RSA`.
-2. Claude legt de kleurcode vast, kiest één centraal beeld en bepaalt de stappen.
-3. Claude bouwt een eerste versie en publiceert die.
-4. Jij stelt vragen. Laat een vraag een gat zien, dan voegt Claude een stap toe of past er een aan, in dezelfde pagina.
-5. Wordt het te lang, dan splitst Claude het in een serie met een vaste kleurcode.
+1. You type `/visual-explainer` and name a topic, for example: `/visual-explainer how does RSA work`.
+2. Claude fixes the color code, picks one central image and decides the steps.
+3. Claude builds a first version and publishes it.
+4. You ask questions. If a question reveals a gap, Claude adds a step or changes one, in the same page.
+5. If it gets too long, Claude splits it into a series with a fixed color code.
 
-## De ideeën achter de skill
+## The ideas behind the skill
 
-- **Elke stap voegt precies één ding toe.**
-- **Elke waarde wordt uitgelegd voordat hij gebruikt wordt:** waar komt hij vandaan, is hij gekozen of berekend.
-- **Het kleinste voorbeeld dat nog werkt**, met elke som klein uitgeschreven op het moment dat hij gebeurt.
-- **Eén kleur per begrip, overal dezelfde:** in het beeld, in de uitleg en in de kleurcode.
-- **Een vraag van jou is een gat in de uitleg.** Het antwoord komt in de presentatie, niet alleen in de chat.
-- **Simpeler betekent weghalen**, niet nog meer uitleg erbij.
+- **Every step adds exactly one thing.**
+- **Every value is explained before it is used:** where does it come from, is it chosen or calculated.
+- **The smallest example that still works**, with every calculation written out at the moment it happens.
+- **One color per concept, the same everywhere:** in the image, in the explanation and in the color code.
+- **A question from you is a gap in the explanation.** The answer goes into the presentation, not just into the chat.
+- **Simpler means removing**, not adding more explanation.
 
-## Inhoud van deze map
+## Contents of this folder
 
-| Bestand | Wat het is |
+| File | What it is |
 |---|---|
-| `uitbeelden/SKILL.md` | De skill zelf |
-| `README.md` | Dit bestand |
+| `visual-explainer/SKILL.md` | The skill that builds the presentation |
+| `make-an-infographic/SKILL.md` | The skill that makes the drawings. Can be used on its own for one infographic as a PNG |
+| `README.md` | This file |
 
-## Installeren
+## Installing
 
-Een skill is een map met een bestand `SKILL.md`.
+A skill is a folder with a file called `SKILL.md`. Install both folders: `visual-explainer` and `make-an-infographic`.
 
-- **Claude Code:** zet de map `uitbeelden` in `~/.claude/skills/`, zodat het bestand op `~/.claude/skills/uitbeelden/SKILL.md` staat.
-- **Claude in de browser of de app:** voeg de map `uitbeelden` toe als eigen skill. Waar dat precies zit verschilt per abonnement en versie; kijk daarvoor in de documentatie van Anthropic over skills.
+- **Claude Code:** put both folders in `~/.claude/skills/`, so the files are at `~/.claude/skills/visual-explainer/SKILL.md` and `~/.claude/skills/make-an-infographic/SKILL.md`.
+- **Claude in the browser or the app:** add both folders as custom skills. Where exactly that is done differs per plan and version; see Anthropic's documentation on skills.
 
-Daarna roep je de skill aan met `/uitbeelden`, of met een zin als "leg dit visueel uit".
+After that you invoke the skill with `/visual-explainer`, or with a sentence like "explain this visually".
 
-## Wat je nodig hebt
+## What you need
 
-- **Claude met skills en artifacts.** De presentatie wordt als artifact gepubliceerd.
-- **Een manier om tekeningen te maken.** De skill laat de tekeningen maken via een tweede skill, `/make-an-infographic`, die een beeldgenerator (ElevenLabs) aanstuurt. Die tweede skill zit niet in deze map.
+- **Claude with skills and artifacts.** The presentation is published as an artifact.
+- **The ElevenLabs connector**, for generating the drawings. `/make-an-infographic` uses it and stops with a message if it is missing. Generating costs credits at ElevenLabs.
+- **A working environment in which Claude can run code.** `/make-an-infographic` places the text on the image with code, because image generators place text unreliably.
 
-### Zonder beeldgenerator
+### How the two skills work together
 
-Hoofdstuk 4 van de skill ("Beeld maken") gaat ervan uit dat de tekeningen uit een generator komen en verbiedt zelfgetekende SVG voor figuren en scènes. Heb je geen beeldgenerator, pas dat hoofdstuk dan aan:
+- `/visual-explainer` decides the story: color code, central image, steps, and builds the presentation.
+- `/make-an-infographic` decides how a drawing is made: house style, one generation per image, never text from the generator, and reviewing the image itself before it is used.
+- `/visual-explainer` does not copy those rules but refers to them. If you change the house style, do it in `/make-an-infographic`.
 
-- Vervang de verwijzing naar `/make-an-infographic` door je eigen manier om beelden te maken, of
-- Sta SVG toe voor het hele beeld. Reken dan op een minder constant resultaat; dat is de reden dat de regel er staat.
+### With a different image generator, or without one
 
-Pas in dat geval ook de bijbehorende regel in de controlelijst onderaan aan.
+- **A different generator:** change step 2 of `/make-an-infographic` ("Generate one image via ElevenLabs") and the stop rule about the connector.
+- **No generator:** change chapter 4 of `/visual-explainer` ("Make the images") and allow SVG for the whole image. Expect a less consistent result; that is why the rule is there. Also change the matching line in the checklist at the bottom.
 
-## Aanpassen aan jezelf
+## Making it your own
 
-De skill is geschreven voor één persoon en noemt die bij naam. Loop deze punten langs voordat je hem gebruikt:
+- **Style of chat messages.** Headings, short bullets, one question per message. Put your own preference there.
+- **The house style of the drawings.** Sketchnote, light background, black line work with warm orange as the accent, 16:9. It lives in `/make-an-infographic` and can be changed there.
+- **The language.** Both skills follow the language of your request.
 
-- **De naam.** Vervang "Jeroen" door je eigen naam of door "de gebruiker".
-- **Verhouding tot andere skills.** De skill verwijst naar `/begrijp` en `/sir`. Die zitten niet in deze map. Haal die regels weg of vervang ze door je eigen skills.
-- **Stijl van berichten in de chat.** Nederlands, bullets, geen emoji, één vraag per bericht. Zet hier je eigen voorkeur.
-- **Het voorbeeld.** De skill noemt de RSA-serie als voorbeeld van het eindresultaat. Die presentaties zitten niet in deze map.
+## About this version
 
-## Over deze versie
-
-Dit is een **reconstructie** van de versie waarin de skill elke presentatie als losse HTML-pagina publiceerde. De skill is daarna aangepast aan een eigen app, en van de eerdere tekst is geen kopie bewaard.
-
-- **Gelijk aan het origineel:** het doel, de verhouding tot andere skills, de stijl van berichten, de hoofdstukken 1 tot en met 4 (start, kleurcode, opbouw, beeld) en de controlelijst. Die zijn tussen de twee versies niet of nauwelijks veranderd.
-- **Opnieuw opgeschreven:** de hoofdstukken 5 tot en met 8 (bouwen, samen bijbouwen, een serie, afleveren). De inhoud klopt met hoe de skill werkte, maar de formulering kan afwijken van het origineel.
+- `make-an-infographic` is a translation of the skill as it is in use.
+- `visual-explainer` is a translated reconstruction of an earlier version of the skill, the one that publishes every presentation as a standalone HTML page. Chapters 1 to 4 and the checklist follow the original closely. Chapters 5 to 8 (build, keep building, series, deliver) were written out again; they describe how the skill worked, but the wording may differ from the original.
